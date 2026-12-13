@@ -1,0 +1,80 @@
+
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px;
+}
+
+/* Header */
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+header p {
+  color: #777;
+  font-size: 16px;
+}
+
+/* Recipe Grid */
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+/* Recipe Card */
+
+.recipe-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.recipe-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background: #e9e9e9;
+}
+
+.recipe-info {
+  padding: 18px;
+}
+
+.recipe-info h2 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.recipe-info p {
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.recipe-info h3 {
+  margin-top: 15px;
+  margin-bottom: 8px;
+}
+
+.recipe-info ul {
+  padding-left: 20px;
+  color: #555;
+}
+
+.veg-badge {
+  display: inline-block;
+  background: #e0f0df;
+  color: #36733a;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+}
