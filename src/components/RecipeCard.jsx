@@ -1,13 +1,27 @@
 
 import IngredientList from "./IngredientList";
 
-function RecipeCard({ recipe }) {
+function RecipeCard({ recipe, isFavourite, onToggleFavourite }) {
   return (
     <article className="recipe-card">
-      <img
-        src={recipe.image}
-        alt={recipe.name}
-      />
+      <div className="recipe-image">
+        <img src={recipe.image} alt={recipe.name} />
+
+        <button
+          className={`favourite-button ${
+            isFavourite ? "selected" : ""
+          }`}
+          onClick={() => onToggleFavourite(recipe.id)}
+          aria-label={
+            isFavourite
+              ? "Remove from favourites"
+              : "Add to favourites"
+          }
+          aria-pressed={isFavourite}
+        >
+          {isFavourite ? "♥" : "♡"}
+        </button>
+      </div>
 
       <div className="recipe-info">
         <h2>{recipe.name}</h2>

@@ -71,7 +71,7 @@ const recipes = [
     time: 20,
     image: "/images/shopping.jpg",
     ingredients: ["Money", "Motivation", "Nearest grocery store"],
-    veg: true
+    veg: false
   }
 ];
 
