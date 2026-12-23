@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import RecipeCard from "./components/RecipeCard";
@@ -15,6 +15,32 @@ function App() {
   const [category, setCategory] = useState("All");
   const [favourites, setFavourites] = useState([]);
   const [showFavouritesOnly, setShowFavouritesOnly] = useState(false);
+  const audioRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const handleRandomRecipe = () => {
+    const randomIndex = Math.floor(Math.random() * recipes.length);
+    const randomRecipe = recipes[randomIndex];
+
+    setSearch(randomRecipe.name);
+    setCategory("All");
+    setShowFavouritesOnly(false);
+  };
+
+  const handleToggleMusic = async () => {
+    if (!audioRef.current?.src) return;
+
+    if (isPlaying) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      try {
+        await audioRef.current.play();
+        setIsPlaying(true);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+  };
 
   const toggleFavourite = (id) => {
     setFavourites((prevFavourites) =>
@@ -42,10 +68,15 @@ function App() {
   <div className="app">
 
       <Header
-        onToggleFavourites={() =>
-          setShowFavouritesOnly((prev) => !prev)
-        }
-        showFavouritesOnly={showFavouritesOnly}
+        onRandomRecipe={handleRandomRecipe}
+        onToggleMusic={handleToggleMusic}
+        isPlaying={isPlaying}
+      />
+
+      <audio
+        ref={audioRef}
+        loop
+        onEnded={() => setIsPlaying(false)}
       />
 
       <Hero search={search} setSearch={setSearch} />

@@ -6,8 +6,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 30px;
-  padding: 4px 0 28px;
-  margin-bottom: 25px;
+  padding: 0px 0 0px;
+  margin-bottom: -20px;
 }
 
 .logo {
@@ -25,61 +25,18 @@
   font-size: 32px;
 }
 
-.main-nav {
-  display: flex;
-  align-items: center;
-  gap: 38px;
-  margin-left: auto;
+.logo-text {
+  font-size: 30px;
 }
 
-.main-nav a {
-  font-size: 15px;
-  font-weight: 500;
-  color: #414b3e;
-  transition: color 0.2s ease;
-}
-
-.main-nav a:hover {
-  color: #8ba66b;
-}
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 28px;
-  padding-left: 28px;
-  border-left: 2px solid #b8b8a7;
+  gap: 18px;
+  margin-left: auto;
 }
 
-.header-actions a,
-.header-favourite {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: none;
-  border: none;
-  color: #344b35;
-  cursor: pointer;
-  font-size: 30px;
-}
-
-.search-icon {
-  font-size: 38px;
-  line-height: 1;
-  transform: rotate(-20deg);
-}
-
-.header-favourite {
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.header-favourite:hover {
-  transform: scale(1.12);
-}
-
-.header-favourite.active {
-  color: #d86e62;
-}
 
 .logo-icon {
   width: 50px;
@@ -87,26 +44,85 @@
   object-fit: contain;
 }
 
-@media (max-width: 700px) {
+/* HEADER BUTTONS */
+
+.surprise-btn {
+  background: #e8efdf;
+  color: #38543a;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 22px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.surprise-btn:hover {
+  background: #d6e5c5;
+  transform: translateY(-2px);
+}
+
+.music-btn {
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: #e8efdf;
+  color: #38543a;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.music-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+
+@media (max-width: 600px) {
   .site-header {
-    flex-wrap: wrap;
-    gap: 18px;
+    gap: 5px;
   }
 
   .logo {
-    font-size: 23px;
+    font-size: 16px;
+    gap: 3px;
+    flex-shrink: 1;
+    min-width: 0;
   }
 
-  .main-nav {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-    gap: 12px;
+  .logo-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-size: 15px;
   }
 
   .header-actions {
-    gap: 18px;
-    padding-left: 15px;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .surprise-btn {
+    padding: 8px 9px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .music-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    flex-shrink: 0;
+    font-size: 13px;
   }
 }
 
@@ -305,10 +321,6 @@
     height: 40px;
   }
 
-  .main-nav {
-    display: none;
-  }
-
   .header-actions {
     display: flex;
     align-items: center;
@@ -317,11 +329,6 @@
     padding: 0;
     border: none;
     margin-left: auto;
-  }
-
-  .header-actions a,
-  .header-favourite {
-    font-size: 25px;
   }
 }
 
@@ -366,7 +373,7 @@
 
 .hero-content {
   position: relative;
-  transform: translate(80px, -40px);
+  transform: translate(110px, -50px);
   z-index: 2;
   padding: 20px 0 30px 35px;
 }
@@ -381,19 +388,6 @@
   letter-spacing: -2px;
 }
 
-.hero-description {
-  font-size: clamp(18px, 2vw, 27px);
-  line-height: 1.4;
-  color: #414b3e;
-  margin-bottom: 8px;
-}
-
-.hero-underline {
-  display: block;
-  width: 145px;
-  height: auto;
-  margin-bottom: 22px;
-}
 
 /* SEARCH */
 
@@ -442,7 +436,17 @@
   font-size: 30px;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
+.search-arrow {
+  display: block;
+  transform: translate(0, -1px);
+}
+
 
 .hero-search button:hover {
   background: #5f7d47;
@@ -482,28 +486,57 @@
 
 .hero-cat-face {
   position: absolute;
-  z-index: 4;
-  width: 76%;
-  height: 76%;
+  z-index: 3;
+  width: 45%;
+  height: 50%;
   object-fit: contain;
-  top: -5%;
-  left: 30%;
+  top: 10%;
+  left: 47%;
 }
-
+.hero-cat-left {
+  position: absolute;
+  z-index: 4;
+  width: 15%;
+  height: 15%;
+  object-fit: contain;
+  top: 48%;
+  left: 42%;
+}
+.hero-cat-right {
+  position: absolute;
+  z-index: 4;
+  width: 25%;
+  height: 25%;
+  object-fit: contain;
+  top: 48%;
+  left: 70%;
+}
 .hero-cat-tail {
   position: absolute;
   z-index: 2;
-  width: 30%;
+  width: 20%;
   height: auto;
   object-fit: contain;
-  top: 40%;
-  left: 72%;
+  top: 45%;
+  left: 76%;
   transform: rotate(25deg);
+}
+
+.hero-salad {
+  position: absolute;
+  z-index: 3;
+  width: 77%;
+  height: 77%;
+  object-fit: contain;
+  top: 26.5%;
+  left: 25%;
+  z-index: 3;
+  transform: rotate(5deg);
 }
 
 .hero-bowl {
   position: absolute;
-  z-index: 3;
+  z-index: 2;
   width: 100%;
   height: 80%;
   object-fit: contain;
@@ -511,6 +544,8 @@
   left: 13%;
   transform: rotate(5deg);
 }
+
+
 
 /* DECORATIONS */
 
@@ -529,54 +564,101 @@
 }
 
 .deco-rays {
-  width: 20%;
-  top: 5%;
+  width: 15%;
+  top: 25%;
   left: 85%;
   z-index: 4;
 }
 
 .deco-leaf-dark {
-  width: 16%;
-  bottom: 16%;
-  right: 0;
+  width: 20%;
+  bottom: 35%;
+  right: 69%;
   z-index: 4;
 }
 
+
 .deco-heart {
   width: 12%;
-  top: 3%;
-  left: -20%;
+  top: 14%;
+  left: -14%;
   z-index: 4;
 }
 
 .deco-leaf-light {
-  width: 20%;
-  top: -3%;
-  left: 10%;
+  width: 16%;
+  top: 5%;
+  left: 17%;
   z-index: 4;
 }
 
 .deco-sparkle-white {
-  width: 10%;
+  width: 15%;
   top: 21%;
-  left: 25%;
+  left: 35%;
   z-index: 4;
 }
-
+.deco-sparkle-white-2 {
+  width: 8%;
+  top: 84%;
+  left: 90%;
+  z-index: 4;
+}
 .deco-leaf-bottom {
   width: 15%;
-  bottom: 0;
-  right: 20%;
-  z-index: 4;
+  bottom: 2%;
+  right: 13%;
+  z-index: 1;
+  transform: rotate(45deg);
 }
 
+.deco-leaf-bottom-2 {
+  width: 15%;
+  bottom: 2%;
+  left: -72%;
+  z-index: 4;
+  transform: rotate(-5deg);
+}
+.deco-leaf-bottom-3 {
+  width: 15%;
+  bottom: 3%;
+  left: -82%;
+  z-index: 4;
+  transform: rotate(-90deg);
+}
+.deco-leaf-bottom-4 {
+  width: 10%;
+  bottom: 7%;
+  left: 22%;
+  z-index: 3;
+}
+.deco-leaf-bottom-5 {
+  width: 16%;
+  bottom: 15%;
+  left: 85%;
+  z-index: 4;
+}
+.deco-leaf-bottom-6 {
+  width: 20%;
+  bottom: 45%;
+  left: -91%;
+  z-index: 4;
+  transform: rotate(90deg);
+}
 .deco-sparkle-green {
   width: 6%;
-  bottom: 3%;
-  right: 0;
+  bottom: 2%;
+  right: 2%;
   z-index: 4;
+  
 }
-
+.deco-sparkle-green-2 {
+  width: 10%;
+  bottom: 55%;
+  right: 55%;
+  z-index: 4;
+  
+}
 /* HERO RESPONSIVE */
 
 
@@ -718,23 +800,50 @@
   .hero-cat-face {
     position: absolute;
 
-    width: 60%;
-    height: 78%;
+    width: 50%;
+    height: 60%;
 
-    top: -17%;
+    top: -5%;
+    left: 40%;
+
+    object-fit: contain;
+  }
+
+  .hero-cat-right {
+    position: absolute;
+
+    width: 20%;
+    height: 25%;
+
+    top: 34%;
+    left: 65%;
+
+    object-fit: contain;
+    
+    transform: rotate(10deg);
+  }
+
+  .hero-cat-left {
+    position: absolute;
+
+    width: 13%;
+    height: 15%;
+
+    top: 35%;
     left: 34%;
 
     object-fit: contain;
+    transform: rotate(-12deg);
   }
 
   .hero-cat-tail {
     position: absolute;
 
-    width: 30%;
+    width: 25%;
     height: auto;
 
-    top: 25%;
-    left: 71%;
+    top: 35%;
+    left: 72%;
     transform: rotate(25deg);
   }
 
@@ -746,8 +855,21 @@
     width: 60%;
     height: 85%;
 
-    top: 5%;
+    top: 10%;
     left: 25%;
+
+    object-fit: contain;
+    transform: rotate(3deg);
+  }
+
+  .hero-salad {
+    position: absolute;
+
+    width: 66%;
+    height: 66%;
+
+    top: 19%;
+    left: 22%;
 
     object-fit: contain;
     transform: rotate(3deg);
@@ -757,13 +879,13 @@
 
   .deco-tomato {
     width: 13%;
-    top: 55%;
+    top: 61%;
     left: 6%;
   }
 
   .deco-rays {
-    width: 20%;
-    top: 5%;
+    width: 16%;
+    top: 13%;
     right: 3%;
   }
 
@@ -774,9 +896,9 @@
   }
 
   .deco-heart {
-    width: 12%;
-    top: -98%;
-    left: 75%;
+    width: 10%;
+    top: -70%;
+    left: 76%;
   }
 
   .deco-leaf-light {
@@ -786,21 +908,66 @@
   }
 
   .deco-sparkle-white {
+    width: 13%;
+    top: 17%;
+    left: 16%;
+  }
+
+  .deco-sparkle-white-2 {
     width: 9%;
-    top: 25%;
-    left: 15%;
+    top: 84%;
+    left: 89%;
+    z-index: 4;
   }
 
   .deco-leaf-bottom {
-    width: 14%;
-    bottom: 0;
-    right: 18%;
+    width: 16%;
+    bottom: 3%;
+    right: 71%;
+    transform: rotate(5deg);
   }
 
+  .deco-leaf-bottom-2 {
+    width: 13%;
+    bottom: 27%;
+    left: 10%;
+    z-index: 1;
+    transform: rotate(5deg);
+  }
+  .deco-leaf-bottom-3 {
+    width: 14%;
+    bottom: 5%;
+    left: 3%;
+  }
+  .deco-leaf-bottom-4 {
+    width: 24%;
+    bottom: 170%;
+    left: -15%;
+  }
+  .deco-leaf-bottom-5 {
+    width: 28%;
+    bottom: 150%;
+    left: 89%;
+    transform: rotate(155deg);
+
+  }
+  .deco-leaf-bottom-6 {
+    width: 20%;
+    bottom: 155%;
+    left: -15%;
+  }
   .deco-sparkle-green {
     width: 7%;
     bottom: 5%;
     right: 2%;
+  }
+
+  .deco-sparkle-green-2 {
+    width: 14%;
+    bottom: 65%;
+    right: 73%;
+    z-index: 4;
+    
   }
 }
 

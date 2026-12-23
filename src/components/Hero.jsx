@@ -6,8 +6,16 @@ function Hero({ search, setSearch }) {
     { name: "heart-doodle", className: "deco-heart" },
     { name: "leaf-light", className: "deco-leaf-light" },
     { name: "sparkle-white", className: "deco-sparkle-white" },
+    { name: "sparkle-white", className: "deco-sparkle-white-2" },
     { name: "leaf-bottom", className: "deco-leaf-bottom" },
+    { name: "leaf-bottom", className: "deco-leaf-bottom-2" },
+    { name: "leaf-bottom", className: "deco-leaf-bottom-3" },
+    { name: "leaf-bottom", className: "deco-leaf-bottom-4" },
+    { name: "leaf-bottom", className: "deco-leaf-bottom-5" },
+    { name: "leaf-bottom", className: "deco-leaf-bottom-6" },
     { name: "sparkle-green", className: "deco-sparkle-green" },
+    { name: "sparkle-green", className: "deco-sparkle-green-2" },
+    
   ];
 
   return (
@@ -19,20 +27,8 @@ function Hero({ search, setSearch }) {
         <h1>
           Find your next
           <br />
-          favorite recipe.
+          favorite recipe
         </h1>
-
-        <p className="hero-description">
-          Fresh ideas, delicious meals,
-          <br />
-          and a little more happiness.
-        </p>
-
-        <img
-          src="/images/hero/decorations/underline-yellow.png"
-          alt=""
-          className="hero-underline"
-        />
 
         <div className="hero-search">
           <span className="hero-search-icon">⌕</span>
@@ -45,12 +41,24 @@ function Hero({ search, setSearch }) {
             aria-label="Search recipes and ingredients"
           />
 
-          <button
-            type="button"
-            aria-label="Search recipes"
-          >
-            →
+          <button type="button" aria-label="Search recipes">
+            <svg
+              className="search-arrow"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
           </button>
+
         </div>
       </div>
 
@@ -59,7 +67,7 @@ function Hero({ search, setSearch }) {
 
         {decorations.map((item) => (
           <img
-            key={item.name}
+            key={item.className}
             src={`/images/hero/decorations/${item.name}.png`}
             alt=""
             className={`hero-decoration ${item.className}`}
@@ -76,6 +84,24 @@ function Hero({ search, setSearch }) {
           src="/images/hero/chef-cat-face.png"
           alt="Cute cat chef"
           className="hero-cat-face"
+        />
+
+        <img
+          src="/images/hero/chef-cat-left.png"
+          alt="Cute cat chef left"
+          className="hero-cat-left"
+        />
+
+        <img
+          src="/images/hero/chef-cat-right.png"
+          alt="Cute cat chef right"
+          className="hero-cat-right"
+        />
+
+        <img
+          src="/images/hero/salad.png"
+          alt=""
+          className="hero-salad"
         />
 
         <img
