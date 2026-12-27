@@ -1030,3 +1030,49 @@
 .search-results {
   scroll-margin-top: 30px;
 }
+
+/* RECIPE DETAIL PAGE */
+
+.recipe-page {
+  min-width: 0;
+}
+
+.recipe-detail-image {
+  display: block;
+  width: 100%;
+  max-width: 750px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  margin: 20px 0 25px;
+}
+
+@media (max-width: 600px) {
+  .recipe-page {
+    padding: 20px 16px;
+  }
+
+  .recipe-page h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+
+  .recipe-detail-image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 18px 0;
+    border-radius: 12px;
+  }
+
+  .recipe-page section {
+    min-width: 0;
+  }
+
+  .recipe-instructions {
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+}
