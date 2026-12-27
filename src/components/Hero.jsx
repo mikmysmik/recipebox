@@ -1,4 +1,4 @@
-function Hero({ search, setSearch }) {
+function Hero({ search, setSearch, onSearch }) {
   const decorations = [
     { name: "tomato", className: "deco-tomato" },
     { name: "accent-rays", className: "deco-rays" },
@@ -30,7 +30,13 @@ function Hero({ search, setSearch }) {
           favorite recipe
         </h1>
 
-        <div className="hero-search">
+        <form
+          className="hero-search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            onSearch();
+          }}
+        >
           <span className="hero-search-icon">⌕</span>
 
           <input
@@ -41,7 +47,7 @@ function Hero({ search, setSearch }) {
             aria-label="Search recipes and ingredients"
           />
 
-          <button type="button" aria-label="Search recipes">
+          <button type="submit" aria-label="Search recipes">
             <svg
               className="search-arrow"
               width="28"
@@ -59,7 +65,7 @@ function Hero({ search, setSearch }) {
             </svg>
           </button>
 
-        </div>
+        </form>
       </div>
 
       <div className="hero-illustration">

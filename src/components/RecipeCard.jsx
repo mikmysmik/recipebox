@@ -1,11 +1,13 @@
-
+import { Link } from "react-router-dom";
 import IngredientList from "./IngredientList";
 
 function RecipeCard({ recipe, isFavourite, onToggleFavourite }) {
   return (
     <article className="recipe-card">
       <div className="recipe-image">
-        <img src={recipe.image} alt={recipe.name} />
+        <Link to={`/recipe/${recipe.id}`}>
+          <img src={recipe.image} alt={recipe.name} />
+        </Link>
 
         <button
           className={`favourite-button ${
@@ -24,11 +26,18 @@ function RecipeCard({ recipe, isFavourite, onToggleFavourite }) {
       </div>
 
       <div className="recipe-info">
-        <h2>{recipe.name}</h2>
+        <Link
+          to={`/recipe/${recipe.id}`}
+          className="recipe-title-link"
+        >
+          <h2>{recipe.name}</h2>
+        </Link>
 
         <p>Category: {recipe.category}</p>
 
-        <p>Cooking time: {recipe.time} min</p>
+        {recipe.time && (
+          <p>Cooking time: {recipe.time} min</p>
+        )}
 
         {recipe.veg && (
           <span className="veg-badge">Veg</span>
