@@ -1,5 +1,16 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { usePlanner } from "./context/PlannerContext";
+
+const days = [
+  { value: "Mon", label: "Monday" },
+  { value: "Tue", label: "Tuesday" },
+  { value: "Wed", label: "Wednesday" },
+  { value: "Thu", label: "Thursday" },
+  { value: "Fri", label: "Friday" },
+  { value: "Sat", label: "Saturday" },
+  { value: "Sun", label: "Sunday" },
+];
 
 function getIngredients(meal) {
   const ingredients = [];
@@ -22,9 +33,14 @@ function getIngredients(meal) {
 function RecipePage() {
   const { id } = useParams();
 
+  const { addToPlan } = usePlanner();
+
   const [recipe, setRecipe] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  const [selectedDay, setSelectedDay] = useState("Mon");
+  const [addedMessage, setAddedMessage] = useState("");
 
   useEffect(() => {
     const fetchRecipe = async () => {
@@ -75,6 +91,24 @@ function RecipePage() {
 
   const ingredients = getIngredients(recipe);
 
+  const handleAddToPlan = () => {
+    const recipeForPlan = {
+      id: recipe.idMeal,
+      name: recipe.strMeal,
+      ingredients: ingredients.map((ingredient) =>
+        `${ingredient.measure} ${ingredient.name}`.trim()
+      ),
+    };
+
+    addToPlan(selectedDay, recipeForPlan);
+
+    const dayName = days.find(
+      (day) => day.value === selectedDay
+    ).label;
+
+    setAddedMessage(`Added to ${dayName}!`);
+  };
+
   return (
     <div className="app recipe-page">
       <Link to="/">← Back to recipes</Link>
@@ -87,13 +121,9 @@ function RecipePage() {
         className="recipe-detail-image"
       />
 
-      <p>
-        Category: {recipe.strCategory}
-      </p>
+      <p>Category: {recipe.strCategory}</p>
 
-      <p>
-        Cuisine: {recipe.strArea}
-      </p>
+      <p>Cuisine: {recipe.strArea}</p>
 
       <section>
         <h2>Ingredients</h2>
@@ -107,8 +137,37 @@ function RecipePage() {
         </ul>
       </section>
 
+      <section className="add-to-plan-section">
+        <h2>Add to your weekly plan</h2>
+
+        <select
+          value={selectedDay}
+          onChange={(event) => {
+            setSelectedDay(event.target.value);
+            setAddedMessage("");
+          }}
+        >
+          {days.map((day) => (
+            <option key={day.value} value={day.value}>
+              {day.label}
+            </option>
+          ))}
+        </select>
+
+        <button onClick={handleAddToPlan}>
+          Add to plan
+        </button>
+
+        {addedMessage && (
+          <p className="plan-success-message">
+            {addedMessage}
+          </p>
+        )}
+      </section>
+
       <section>
         <h2>Instructions</h2>
+
         <p className="recipe-instructions">
           {recipe.strInstructions}
         </p>

@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Header({ onRandomRecipe, onToggleMusic, isPlaying }) {
   return (
     <header className="site-header">
@@ -11,6 +13,10 @@ function Header({ onRandomRecipe, onToggleMusic, isPlaying }) {
       </a>
 
       <div className="header-actions">
+        <Link to="/planner" className="planner-btn">
+          Weekly Planner
+        </Link>
+
         <button
           className="surprise-btn"
           onClick={onRandomRecipe}

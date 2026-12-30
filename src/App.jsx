@@ -1,11 +1,13 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { Routes, Route, useNavigate } from "react-router-dom";
+import { Routes, Route, useNavigate, Link } from "react-router-dom";
 
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import RecipeCard from "./components/RecipeCard";
 import recipesData from "./data/recipes";
 import RecipePage from "./RecipePage";
+import { usePlanner } from "./context/PlannerContext";
+import PlannerPage from "./PlannerPage";
 
 import "./App.css";
 
@@ -37,6 +39,7 @@ function formatMeal(meal) {
 
 function App() {
   const navigate = useNavigate();
+  const { favourites, toggleFavourite } = usePlanner();
   const [search, setSearch] = useState("");
   const [submittedSearch, setSubmittedSearch] = useState("");
   const [recipes, setRecipes] = useState([]);
@@ -45,7 +48,6 @@ function App() {
 
   const [category, setCategory] = useState("All");
   const [myCategory, setMyCategory] = useState("All");
-  const [favourites, setFavourites] = useState([]);
   const [showFavouritesOnly, setShowFavouritesOnly] = useState(false);
 
   const audioRef = useRef(null);
@@ -177,14 +179,6 @@ function App() {
     }
   };
 
-  const toggleFavourite = (id) => {
-    setFavourites((prevFavourites) =>
-      prevFavourites.includes(id)
-        ? prevFavourites.filter((f) => f !== id)
-        : [...prevFavourites, id]
-    );
-  };
-
   const categories = [
     "All",
     ...new Set(recipes.map((recipe) => recipe.category)),
@@ -232,6 +226,7 @@ function App() {
 
   return (
     <Routes>
+      <Route path="/planner" element={<PlannerPage />} />
       <Route
         path="/"
         element={
